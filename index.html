@@ -1,0 +1,2062 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1440">
+<title>Lead Generation - Similarweb</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: #f0f2f5;
+  color: #2b3548;
+  font-size: 13px;
+  line-height: 1.4;
+  overflow: hidden;
+  height: 100vh;
+}
+a { color: #1a73e8; text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.layout {
+  display: flex;
+  height: 100vh;
+}
+
+/* Left Nav Sidebar */
+.nav-sidebar {
+  width: 48px;
+  min-width: 48px;
+  background: #1b2a4a;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px 0;
+  gap: 4px;
+  z-index: 10;
+}
+.nav-logo {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #4e8cff, #3b6de0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+.nav-logo svg { width: 18px; height: 18px; fill: white; }
+.nav-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.15s;
+  position: relative;
+}
+.nav-icon:hover { background: rgba(255,255,255,0.1); }
+.nav-icon.active { background: rgba(255,255,255,0.15); }
+.nav-icon svg { width: 20px; height: 20px; fill: rgba(255,255,255,0.65); }
+.nav-icon.active svg { fill: white; }
+.nav-spacer { flex: 1; }
+
+/* Main Content */
+.main-wrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: #fff;
+}
+
+/* Page Header */
+.page-header {
+  background: #fff;
+  border-bottom: 1px solid #e5e8ed;
+  padding: 0 24px;
+}
+.page-header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 0 0;
+}
+.page-title-area {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.page-title-icon {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.page-title-icon svg { width: 22px; height: 22px; }
+.page-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #1b2a4a;
+}
+.page-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.saved-searches {
+  color: #1a73e8;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.btn-save-filters {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #1a73e8;
+  color: #fff;
+  border: none;
+  border-radius: 20px;
+  padding: 8px 18px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.btn-save-filters:hover { background: #1565c0; }
+.btn-save-filters svg { width: 14px; height: 14px; fill: #fff; }
+.btn-gear {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid #e0e3e8;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.btn-gear svg { width: 16px; height: 16px; fill: #5c6577; }
+
+/* Tabs */
+.page-tabs {
+  display: flex;
+  gap: 0;
+  margin-top: 10px;
+}
+.page-tab {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 16px;
+  font-size: 13px;
+  color: #5c6577;
+  font-weight: 500;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  transition: color 0.15s;
+}
+.page-tab:hover { color: #2b3548; }
+.page-tab.active {
+  color: #1a73e8;
+  border-bottom-color: #1a73e8;
+}
+.page-tab svg { width: 16px; height: 16px; fill: currentColor; }
+.tab-count { color: inherit; }
+
+/* Body Area */
+.body-area {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+}
+
+/* Filter Panel */
+.filter-panel {
+  width: 228px;
+  min-width: 228px;
+  background: #f8f9fb;
+  border-right: 1px solid #e5e8ed;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+.filter-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px 10px;
+}
+.filter-header-left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.filter-header-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1b2a4a;
+}
+.filter-count {
+  color: #5c6577;
+  font-weight: 400;
+}
+.clear-all {
+  color: #1a73e8;
+  font-size: 12px;
+  cursor: pointer;
+  font-weight: 500;
+}
+.filter-collapse-btn {
+  width: 24px;
+  height: 24px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+}
+.filter-collapse-btn:hover { background: #e8eaef; }
+.filter-collapse-btn svg { width: 16px; height: 16px; fill: #5c6577; }
+
+/* Toggle Buttons */
+.filter-toggle {
+  display: flex;
+  margin: 0 12px 12px;
+  background: #e8eaef;
+  border-radius: 20px;
+  padding: 3px;
+}
+.toggle-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 7px 10px;
+  border-radius: 18px;
+  border: none;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+  background: transparent;
+  color: #5c6577;
+}
+.toggle-btn.active {
+  background: #1a73e8;
+  color: #fff;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+}
+.toggle-btn svg { width: 14px; height: 14px; fill: currentColor; }
+
+/* Filter Search */
+.filter-search {
+  margin: 0 12px 14px;
+  position: relative;
+}
+.filter-search input {
+  width: 100%;
+  padding: 8px 10px 8px 32px;
+  border: 1px solid #dde0e5;
+  border-radius: 8px;
+  font-size: 12px;
+  color: #2b3548;
+  background: #fff;
+  outline: none;
+}
+.filter-search input::placeholder { color: #9aa0ac; }
+.filter-search input:focus { border-color: #1a73e8; }
+.filter-search-icon {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 14px;
+  height: 14px;
+  fill: #9aa0ac;
+}
+
+/* Filter Sections */
+.filter-section {
+  padding: 0 12px;
+  margin-bottom: 16px;
+}
+.filter-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.filter-section-left {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.filter-section-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: #5c6577;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+.filter-info-icon {
+  width: 14px;
+  height: 14px;
+  fill: #9aa0ac;
+  cursor: help;
+}
+.filter-edit-btn {
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: none;
+  cursor: pointer;
+  border-radius: 4px;
+}
+.filter-edit-btn:hover { background: #e8eaef; }
+.filter-edit-btn svg { width: 14px; height: 14px; fill: #1a73e8; }
+
+.filter-data-card {
+  background: #fff;
+  border: 1px solid #e5e8ed;
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+.filter-data-label {
+  font-size: 11px;
+  color: #9aa0ac;
+  margin-bottom: 2px;
+}
+.filter-data-value {
+  font-size: 13px;
+  font-weight: 500;
+  color: #2b3548;
+}
+
+/* Sales Signals */
+.signals-section {
+  padding: 0 12px;
+  margin-bottom: 4px;
+}
+.signals-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  cursor: pointer;
+}
+.signals-header-left {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.signals-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #1b2a4a;
+}
+.signals-chevron {
+  width: 16px;
+  height: 16px;
+  fill: #5c6577;
+  transition: transform 0.2s;
+}
+.signal-radios {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.signal-radio {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: #2b3548;
+  cursor: pointer;
+}
+.signal-radio input[type="radio"] {
+  width: 14px;
+  height: 14px;
+  accent-color: #1a73e8;
+}
+.signal-related-label {
+  font-size: 11px;
+  color: #9aa0ac;
+  margin-bottom: 8px;
+}
+.signal-checkboxes {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-bottom: 12px;
+}
+
+.signal-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  cursor: pointer;
+}
+.signal-row input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  accent-color: #1a73e8;
+  cursor: pointer;
+}
+.signal-row-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.signal-row-icon svg { width: 16px; height: 16px; fill: #5c6577; }
+.signal-row-label {
+  font-size: 13px;
+  color: #2b3548;
+  font-weight: 400;
+}
+.signal-expanded {
+  display: none;
+  padding: 0 0 8px 42px;
+}
+.signal-expanded.visible { display: block; }
+.signal-select {
+  width: 100%;
+  padding: 7px 10px;
+  border: 1px solid #dde0e5;
+  border-radius: 8px;
+  font-size: 12px;
+  color: #5c6577;
+  background: #fff;
+  appearance: auto;
+  cursor: pointer;
+  outline: none;
+  margin-bottom: 8px;
+}
+.signal-select:focus { border-color: #1a73e8; }
+.signal-description {
+  background: #fff;
+  border: 1px solid #e5e8ed;
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+.signal-desc-title {
+  font-size: 12px;
+  color: #2b3548;
+  font-weight: 400;
+}
+.signal-desc-sub {
+  font-size: 11px;
+  color: #9aa0ac;
+  margin-top: 2px;
+}
+
+.manage-signals {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #1a73e8;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 4px 0 8px;
+}
+.manage-signals svg { width: 14px; height: 14px; fill: #1a73e8; }
+
+/* Bottom filter sections (Ad volume & spend, Ecommerce) */
+.filter-bottom-section {
+  padding: 12px 12px;
+  border-top: 1px solid #e5e8ed;
+}
+.filter-bottom-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+}
+.filter-bottom-left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.filter-bottom-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #1b2a4a;
+}
+.badge-new-green {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  background: #00b140;
+  color: #fff;
+  font-size: 9px;
+  font-weight: 700;
+  border-radius: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+.filter-bottom-chevron {
+  width: 18px;
+  height: 18px;
+  fill: #5c6577;
+  transition: transform 0.2s;
+}
+.filter-bottom-chevron.open { transform: rotate(180deg); }
+.filter-bottom-body {
+  display: none;
+  padding-top: 10px;
+}
+.filter-bottom-body.visible { display: block; }
+
+.show-more-filters {
+  padding: 14px 12px;
+  margin-top: auto;
+}
+.show-more-filters a {
+  color: #1a73e8;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* Modal overlay */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.35);
+  z-index: 1000;
+  align-items: center;
+  justify-content: center;
+}
+.modal-overlay.visible { display: flex; }
+.modal {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+  width: 680px;
+  max-height: 480px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.modal-header {
+  padding: 20px 24px 16px;
+  border-bottom: 1px solid #e5e8ed;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+.modal-header-text h2 {
+  font-size: 17px;
+  font-weight: 600;
+  color: #1b2a4a;
+  margin-bottom: 4px;
+}
+.modal-header-text p {
+  font-size: 12px;
+  color: #5c6577;
+}
+.modal-close {
+  width: 28px;
+  height: 28px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+.modal-close:hover { background: #f0f2f5; }
+.modal-close svg { width: 18px; height: 18px; fill: #5c6577; }
+.modal-body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+.modal-sidebar {
+  width: 180px;
+  min-width: 180px;
+  border-right: 1px solid #e5e8ed;
+  padding: 8px 0;
+  overflow-y: auto;
+}
+.modal-tab {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  font-size: 13px;
+  color: #2b3548;
+  cursor: pointer;
+  transition: background 0.1s;
+  border-left: 3px solid transparent;
+}
+.modal-tab:hover { background: #f5f7fa; }
+.modal-tab.active {
+  background: #e8f0fe;
+  color: #1a73e8;
+  font-weight: 600;
+  border-left-color: #1a73e8;
+}
+.modal-tab svg { width: 16px; height: 16px; fill: currentColor; }
+.modal-tab-count {
+  font-size: 12px;
+  font-weight: 400;
+  color: #5c6577;
+  margin-left: auto;
+}
+.modal-tab.active .modal-tab-count { color: #1a73e8; }
+.modal-content {
+  flex: 1;
+  padding: 16px 20px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.modal-signal-item {
+  padding: 12px 0;
+  border-bottom: 1px solid #f0f2f5;
+  font-size: 13px;
+  color: #2b3548;
+}
+.modal-signal-item:last-of-type { border-bottom: none; }
+.modal-add-signal {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #1a73e8;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 12px 0 0;
+  margin-top: auto;
+}
+.modal-add-signal:hover { text-decoration: underline; }
+.modal-empty {
+  color: #9aa0ac;
+  font-size: 13px;
+  padding: 20px 0;
+}
+.modal-empty-hint {
+  font-size: 12px;
+  color: #b0b5bf;
+  margin-top: 4px;
+}
+
+/* Signal Form (Add a signal view) */
+.signal-form { display: flex; flex-direction: column; height: 100%; }
+.signal-form-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+.signal-form-back {
+  width: 28px;
+  height: 28px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+.signal-form-back:hover { background: #f0f2f5; }
+.signal-form-back svg { width: 18px; height: 18px; fill: #2b3548; }
+.signal-form-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1b2a4a;
+}
+.signal-form-subtitle {
+  font-size: 12px;
+  color: #5c6577;
+  margin-bottom: 20px;
+}
+.signal-form-type-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.signal-form-type-label {
+  font-size: 13px;
+  color: #5c6577;
+  white-space: nowrap;
+}
+.form-dropdown {
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  color: #1b2a4a;
+  border: none;
+  border-bottom: 2px solid #1b2a4a;
+  background: transparent;
+  padding: 2px 20px 4px 0;
+  appearance: none;
+  cursor: pointer;
+  outline: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24'%3E%3Cpath fill='%231b2a4a' d='M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0 center;
+}
+.form-dropdown:focus { border-bottom-color: #1a73e8; }
+.signal-form-card {
+  background: #f5f7fa;
+  border-radius: 12px;
+  padding: 20px 24px;
+  margin-bottom: 24px;
+}
+.signal-form-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+  font-size: 14px;
+  color: #5c6577;
+  line-height: 2;
+}
+.signal-form-row:last-child { margin-bottom: 0; }
+.form-dropdown-sm {
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: #1b2a4a;
+  border: none;
+  border-bottom: 2px solid #c5c9d0;
+  background: transparent;
+  padding: 2px 18px 4px 0;
+  appearance: none;
+  cursor: pointer;
+  outline: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24'%3E%3Cpath fill='%231b2a4a' d='M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0 center;
+}
+.form-dropdown-sm:focus { border-bottom-color: #1a73e8; }
+.form-geo-icon {
+  width: 16px;
+  height: 16px;
+  fill: #5c6577;
+  vertical-align: middle;
+  margin-right: -4px;
+}
+.signal-form-footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: auto;
+}
+.btn-add-signal {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #1a73e8;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 22px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.btn-add-signal:hover { background: #1565c0; }
+
+/* Signal change columns */
+.signal-col-header {
+  position: relative;
+}
+.signal-col-badge {
+  position: absolute;
+  top: -22px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #1b2a4a;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 4px;
+  white-space: nowrap;
+  letter-spacing: 0.2px;
+}
+.signal-col-badge::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 5px solid #1b2a4a;
+}
+.signal-change-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 500;
+}
+.signal-change-cell.up { color: #00b140; }
+.signal-change-cell.down { color: #d93025; }
+.signal-change-cell.none { color: #9aa0ac; }
+.signal-change-transition {
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.signal-change-transition .sep {
+  margin: 0 3px;
+  opacity: 0.7;
+}
+
+/* Content Area */
+.content-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+}
+
+/* Action Bar */
+.action-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 20px;
+  border-bottom: 1px solid #e5e8ed;
+  background: #fff;
+}
+.action-bar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 1px solid #dde0e5;
+  border-radius: 6px;
+  background: #fff;
+  font-size: 12px;
+  font-weight: 500;
+  color: #2b3548;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.action-btn:hover { background: #f5f6f8; border-color: #c5c9d0; }
+.action-btn svg { width: 14px; height: 14px; fill: #5c6577; }
+.action-btn-delete {
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border-radius: 6px;
+}
+.action-btn-delete:hover { background: #fde8e8; }
+.action-btn-delete svg { width: 18px; height: 18px; fill: #d93025; }
+
+/* Search Bar */
+.search-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 20px;
+  background: #fff;
+  border-bottom: 1px solid #e5e8ed;
+}
+.search-input-wrap {
+  flex: 1;
+  position: relative;
+  max-width: 400px;
+}
+.search-input-wrap input {
+  width: 100%;
+  padding: 7px 12px 7px 34px;
+  border: 1px solid #dde0e5;
+  border-radius: 8px;
+  font-size: 13px;
+  color: #2b3548;
+  background: #f8f9fb;
+  outline: none;
+}
+.search-input-wrap input::placeholder { color: #9aa0ac; }
+.search-input-wrap input:focus { border-color: #1a73e8; background: #fff; }
+.search-icon {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.search-icon svg { width: 16px; height: 16px; fill: #9aa0ac; }
+.only-new-matches {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #5c6577;
+  cursor: pointer;
+}
+.only-new-matches input {
+  width: 16px;
+  height: 16px;
+  accent-color: #1a73e8;
+}
+
+/* Table */
+.table-wrapper {
+  flex: 1;
+  overflow: auto;
+  background: #fff;
+}
+.data-table {
+  width: 100%;
+  min-width: 1800px;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.data-table thead th {
+  position: sticky;
+  top: 0;
+  background: #f5f7fa;
+  padding: 10px 12px;
+  text-align: left;
+  font-size: 11px;
+  font-weight: 600;
+  color: #5c6577;
+  border-bottom: 1px solid #e5e8ed;
+  white-space: nowrap;
+  z-index: 2;
+}
+.data-table thead th:first-child { padding-left: 20px; }
+.data-table tbody tr {
+  border-bottom: 1px solid #f0f2f5;
+  transition: background 0.1s;
+}
+.data-table tbody tr:hover { background: #f8f9fb; }
+.data-table tbody td {
+  padding: 10px 12px;
+  white-space: nowrap;
+  color: #2b3548;
+  vertical-align: middle;
+}
+.data-table tbody td:first-child { padding-left: 20px; }
+
+.col-checkbox { width: 40px; }
+.col-checkbox input { width: 16px; height: 16px; accent-color: #1a73e8; cursor: pointer; }
+.col-company { min-width: 180px; }
+.col-domains { min-width: 140px; }
+
+.company-cell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.company-icon {
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+  background: #e8eaef;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 10px;
+  font-weight: 700;
+  color: #5c6577;
+  overflow: hidden;
+}
+.company-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.company-name {
+  font-weight: 500;
+  color: #1b2a4a;
+  cursor: pointer;
+}
+.company-name:hover { color: #1a73e8; }
+.badge-new {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  background: #00b140;
+  color: #fff;
+  font-size: 9px;
+  font-weight: 700;
+  border-radius: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-left: 6px;
+}
+
+.domains-cell {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.flag-icon {
+  width: 18px;
+  height: 13px;
+  border-radius: 2px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+.domains-more {
+  color: #5c6577;
+  font-size: 11px;
+  margin-left: 2px;
+  white-space: nowrap;
+}
+.domain-text {
+  color: #5c6577;
+  font-size: 12px;
+}
+
+.change-positive {
+  color: #00b140;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+.change-negative {
+  color: #d93025;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+.arrow-up::before { content: '↑'; margin-right: 1px; }
+.arrow-down::before { content: '↓'; margin-right: 1px; }
+
+/* Pagination */
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 10px 20px;
+  border-top: 1px solid #e5e8ed;
+  background: #fff;
+  gap: 8px;
+}
+.pagination-btn {
+  width: 28px;
+  height: 28px;
+  border: 1px solid #dde0e5;
+  border-radius: 6px;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.pagination-btn:hover { background: #f5f6f8; }
+.pagination-btn svg { width: 14px; height: 14px; fill: #5c6577; }
+.pagination-input {
+  width: 36px;
+  height: 28px;
+  border: 1px solid #dde0e5;
+  border-radius: 6px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 500;
+  color: #2b3548;
+  outline: none;
+}
+.pagination-total {
+  font-size: 12px;
+  color: #5c6577;
+}
+</style>
+</head>
+<body>
+<div class="layout">
+  <!-- Left Nav Sidebar -->
+  <nav class="nav-sidebar">
+    <div class="nav-logo">
+      <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+    </div>
+    <div class="nav-icon" title="Home">
+      <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+    </div>
+    <div class="nav-icon active" title="Lead Generation">
+      <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+    </div>
+    <div class="nav-icon" title="Signals">
+      <svg viewBox="0 0 24 24"><path d="M18 16v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2zm-6 6c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2z"/></svg>
+    </div>
+    <div class="nav-icon" title="Lists">
+      <svg viewBox="0 0 24 24"><path d="M3 13h2v-2H3v2zm0 4h2v-2H3v2zm0-8h2V7H3v2zm4 4h14v-2H7v2zm0 4h14v-2H7v2zM7 7v2h14V7H7z"/></svg>
+    </div>
+    <div class="nav-icon" title="Insights">
+      <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/></svg>
+    </div>
+    <div class="nav-icon" title="Settings">
+      <svg viewBox="0 0 24 24"><path d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>
+    </div>
+    <div class="nav-spacer"></div>
+    <div class="nav-icon" title="Help">
+      <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H8c0-2.21 1.79-4 4-4s4 1.79 4 4c0 .88-.36 1.68-.93 2.25z"/></svg>
+    </div>
+  </nav>
+
+  <!-- Main Wrapper -->
+  <div class="main-wrapper">
+    <!-- Page Header -->
+    <header class="page-header">
+      <div class="page-header-top">
+        <div class="page-title-area">
+          <div class="page-title-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#1b2a4a" stroke-width="1.5">
+              <path d="M15 4V2m0 2v2m0-2h-4.5M3 10v9a2 2 0 002 2h14a2 2 0 002-2v-9H3z" fill="#e8f0fe" stroke="#4e8cff"/>
+              <path d="M3 10l3.5-6h11L21 10" stroke="#4e8cff"/>
+              <circle cx="12" cy="15" r="2" fill="#4e8cff"/>
+            </svg>
+          </div>
+          <h1 class="page-title">Lead Generation</h1>
+        </div>
+        <div class="page-header-actions">
+          <span class="saved-searches">My saved searches (182)</span>
+          <button class="btn-save-filters">
+            <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+            Save Filters
+          </button>
+          <button class="btn-gear">
+            <svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 00.12-.61l-1.92-3.32a.49.49 0 00-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.48.48 0 00-.48-.41h-3.84a.48.48 0 00-.48.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.49.49 0 00-.59.22L2.74 8.87a.48.48 0 00.12.61l2.03 1.58c-.05.3-.07.62-.07.94s.02.64.07.94l-2.03 1.58a.49.49 0 00-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.26.41.48.41h3.84c.24 0 .44-.17.48-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="page-tabs">
+        <div class="page-tab active">
+          <svg viewBox="0 0 24 24"><path d="M12 7V3H2v18h20V7H12zM6 19H4v-2h2v2zm0-4H4v-2h2v2zm0-4H4V9h2v2zm0-4H4V5h2v2zm4 12H8v-2h2v2zm0-4H8v-2h2v2zm0-4H8V9h2v2zm0-4H8V5h2v2zm10 12h-8v-2h2v-2h-2v-2h2v-2h-2V9h8v10zm-2-8h-2v2h2v-2zm0 4h-2v2h2v-2z"/></svg>
+          Companies <span class="tab-count">(3,566,446)</span>
+        </div>
+        <div class="page-tab">
+          <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+          Websites <span class="tab-count">(3,643,855)</span>
+        </div>
+        <div class="page-tab">
+          <svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+          Contacts <span class="tab-count">(37,903,470)</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Body Area -->
+    <div class="body-area">
+      <!-- Filter Panel -->
+      <aside class="filter-panel">
+        <div class="filter-header">
+          <div class="filter-header-left">
+            <span class="filter-header-title">Filters <span class="filter-count">(2)</span></span>
+            <span class="clear-all">Clear All</span>
+          </div>
+          <button class="filter-collapse-btn">
+            <svg viewBox="0 0 24 24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+          </button>
+        </div>
+
+        <!-- Toggle -->
+        <div class="filter-toggle">
+          <button class="toggle-btn">
+            <svg viewBox="0 0 24 24"><path d="M7.5 5.6L10 7 8.6 4.5 10 2 7.5 3.4 5 2l1.4 2.5L5 7zm12 9.8L17 14l1.4 2.5L17 19l2.5-1.4L22 19l-1.4-2.5L22 14zM22 2l-2.5 1.4L17 2l1.4 2.5L17 7l2.5-1.4L22 7l-1.4-2.5zm-7.63 5.29a.996.996 0 00-1.41 0L1.29 18.96a.996.996 0 000 1.41l2.34 2.34c.39.39 1.02.39 1.41 0L16.7 11.05a.996.996 0 000-1.41l-2.33-2.35z"/></svg>
+            AI prospecting
+          </button>
+          <button class="toggle-btn active">Manual filters</button>
+        </div>
+
+        <!-- Filter Search -->
+        <div class="filter-search">
+          <svg class="filter-search-icon" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+          <input type="text" placeholder="Search for a filter">
+        </div>
+
+        <!-- Get Data From -->
+        <div class="filter-section">
+          <div class="filter-section-header">
+            <div class="filter-section-left">
+              <span class="filter-section-title" style="text-transform:none;font-size:13px;color:#1b2a4a;">Get data from</span>
+              <svg class="filter-info-icon" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z" fill="#9aa0ac"/></svg>
+            </div>
+            <button class="filter-edit-btn">
+              <svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 000-1.41l-2.34-2.34a1 1 0 00-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z" fill="#1a73e8"/></svg>
+            </button>
+          </div>
+          <div class="filter-data-card">
+            <div class="filter-data-label">Conditions</div>
+            <div class="filter-data-value">Worldwide</div>
+          </div>
+        </div>
+
+        <!-- Sales Signals -->
+        <div class="signals-section">
+          <div class="signals-header">
+            <div class="signals-header-left">
+              <span class="signals-title">Sales signals</span>
+              <svg class="filter-info-icon" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z" fill="#9aa0ac"/></svg>
+            </div>
+            <svg class="signals-chevron" viewBox="0 0 24 24"><path d="M7.41 15.41L12 10.83l4.59 4.58L18 14l-6-6-6 6z" fill="#5c6577"/></svg>
+          </div>
+
+          <div class="signal-radios">
+            <label class="signal-radio">
+              <input type="radio" name="signal-type" checked>
+              Specific signals
+            </label>
+            <label class="signal-radio">
+              <input type="radio" name="signal-type">
+              Any signal
+            </label>
+          </div>
+
+          <div class="signal-related-label">Company has signals related to:</div>
+
+          <div class="signal-checkboxes">
+            <!-- Buying intent -->
+            <div class="signal-item">
+              <label class="signal-row">
+                <input type="checkbox" onchange="toggleSignalExpand(this)">
+                <span class="signal-row-icon"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg></span>
+                <span class="signal-row-label">Buying intent on</span>
+              </label>
+              <div class="signal-expanded"></div>
+            </div>
+
+            <!-- News -->
+            <div class="signal-item">
+              <label class="signal-row">
+                <input type="checkbox" onchange="toggleSignalExpand(this)">
+                <span class="signal-row-icon"><svg viewBox="0 0 24 24"><path d="M22 3l-1.67 1.67L18.67 3 17 4.67 15.33 3l-1.66 1.67L12 3l-1.67 1.67L8.67 3 7 4.67 5.33 3 3.67 4.67 2 3v16c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V3zM11 19H4v-2h7v2zm0-4H4v-2h7v2zm0-4H4V9h7v2zm9 8h-7V9h7v10z"/></svg></span>
+                <span class="signal-row-label">News</span>
+              </label>
+              <div class="signal-expanded"></div>
+            </div>
+
+            <!-- Traffic -->
+            <div class="signal-item">
+              <label class="signal-row">
+                <input type="checkbox" onchange="toggleSignalExpand(this)">
+                <span class="signal-row-icon"><svg viewBox="0 0 24 24"><path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z"/></svg></span>
+                <span class="signal-row-label">Traffic</span>
+              </label>
+              <div class="signal-expanded"></div>
+            </div>
+
+            <!-- Technology -->
+            <div class="signal-item">
+              <label class="signal-row">
+                <input type="checkbox" onchange="toggleSignalExpand(this)">
+                <span class="signal-row-icon"><svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 00.12-.61l-1.92-3.32a.49.49 0 00-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.48.48 0 00-.48-.41h-3.84a.48.48 0 00-.48.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.49-.18-.98 0-1.1.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.07.62-.07.94s.02.64.07.94l-2.03 1.58a.49.49 0 00-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.26.41.48.41h3.84c.24 0 .44-.17.48-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg></span>
+                <span class="signal-row-label">Technology</span>
+              </label>
+              <div class="signal-expanded"></div>
+            </div>
+
+            <!-- Ad networks (checked by default) -->
+            <div class="signal-item">
+              <label class="signal-row">
+                <input type="checkbox" checked onchange="toggleSignalExpand(this)">
+                <span class="signal-row-icon"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg></span>
+                <span class="signal-row-label">Ad networks</span>
+              </label>
+              <div class="signal-expanded visible">
+                <select class="signal-select">
+                  <option>Select signal</option>
+                  <option selected>Started working with Any ad network</option>
+                  <option>Stopped working with Any ad network</option>
+                </select>
+                <div class="signal-description">
+                  <div class="signal-desc-title">Started working with Any ad network</div>
+                  <div class="signal-desc-sub">in the last month</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Ecommerce (new) -->
+            <div class="signal-item">
+              <label class="signal-row">
+                <input type="checkbox" onchange="toggleSignalExpand(this)">
+                <span class="signal-row-icon"><svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49A1.003 1.003 0 0020.25 4H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg></span>
+                <span class="signal-row-label">Ecommerce</span>
+                <span class="badge-new-green" style="margin-left:6px;font-size:8px;padding:1px 5px;">NEW</span>
+              </label>
+              <div class="signal-expanded"></div>
+            </div>
+          </div>
+
+          <div class="manage-signals" onclick="openSignalsModal()">
+            <svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 00.12-.61l-1.92-3.32a.49.49 0 00-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.48.48 0 00-.48-.41h-3.84a.48.48 0 00-.48.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.49.49 0 00-.59.22L2.74 8.87a.48.48 0 00.12.61l2.03 1.58c-.05.3-.07.62-.07.94s.02.64.07.94l-2.03 1.58a.49.49 0 00-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.26.41.48.41h3.84c.24 0 .44-.17.48-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58z" fill="#1a73e8"/></svg>
+            Manage my signals
+          </div>
+        </div>
+
+        <!-- Ad volume & spend -->
+        <div class="filter-bottom-section">
+          <div class="filter-bottom-header" onclick="toggleBottomSection(this)">
+            <div class="filter-bottom-left">
+              <span class="filter-bottom-title">Ad volume & spend</span>
+              <span class="badge-new-green">NEW</span>
+              <svg class="filter-info-icon" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z" fill="#9aa0ac"/></svg>
+            </div>
+            <svg class="filter-bottom-chevron" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z" fill="#5c6577"/></svg>
+          </div>
+          <div class="filter-bottom-body"></div>
+        </div>
+
+        <!-- Ecommerce section -->
+        <div class="filter-bottom-section">
+          <div class="filter-bottom-header" onclick="toggleBottomSection(this)">
+            <div class="filter-bottom-left">
+              <span class="filter-bottom-title">Ecommerce</span>
+              <span class="badge-new-green">NEW</span>
+              <svg class="filter-info-icon" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z" fill="#9aa0ac"/></svg>
+            </div>
+            <svg class="filter-bottom-chevron" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z" fill="#5c6577"/></svg>
+          </div>
+          <div class="filter-bottom-body"></div>
+        </div>
+
+        <div class="show-more-filters">
+          <a href="#">Show more filters</a>
+        </div>
+      </aside>
+
+      <!-- Content Area -->
+      <div class="content-area">
+        <!-- Action Bar -->
+        <div class="action-bar">
+          <div class="action-bar-left">
+            <button class="action-btn">
+              <svg viewBox="0 0 24 24"><path d="M14 10H2v2h12v-2zm0-4H2v2h12V6zm4 8v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM2 16h8v-2H2v2z"/></svg>
+              Add to my lists
+            </button>
+            <button class="action-btn">
+              <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+              Export
+            </button>
+          </div>
+          <button class="action-btn-delete">
+            <svg viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
+          </button>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="search-bar">
+          <div class="search-input-wrap">
+            <span class="search-icon">
+              <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" fill="#9aa0ac"/></svg>
+            </span>
+            <input type="text" placeholder="Search by website or company name">
+          </div>
+          <label class="only-new-matches">
+            <input type="checkbox">
+            Only new matches
+          </label>
+        </div>
+
+        <!-- Data Table -->
+        <div class="table-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th class="col-checkbox"><input type="checkbox"></th>
+                <th class="col-company">Company</th>
+                <th class="col-domains">Company Domains</th>
+                <th>Get data from</th>
+                <th class="signal-col-header" style="padding-top:28px"><span class="signal-col-badge">Signal Change</span>Online revenue signal</th>
+                <th class="signal-col-header" style="padding-top:28px">Transaction signal</th>
+                <th>Online reve...</th>
+                <th>Monthly transactions</th>
+                <th>Total ad spend...</th>
+                <th>Total spend Mo...</th>
+                <th>Search ad spen...</th>
+                <th>Search spend M...</th>
+                <th>Display ad spen...</th>
+                <th>Display...</th>
+              </tr>
+            </thead>
+            <tbody id="table-body"></tbody>
+          </table>
+        </div>
+
+        <!-- Pagination -->
+        <div class="pagination">
+          <button class="pagination-btn">
+            <svg viewBox="0 0 24 24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z" fill="#5c6577"/></svg>
+          </button>
+          <input class="pagination-input" type="text" value="1">
+          <span class="pagination-total">/ 71729</span>
+          <button class="pagination-btn">
+            <svg viewBox="0 0 24 24"><path d="M8.59 16.59L10 18l6-6-6-6-1.41 1.41L13.17 12z" fill="#5c6577"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Signals Management Modal -->
+<div class="modal-overlay" id="signals-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-header-text">
+        <h2>My signals management</h2>
+        <p>Manage your signals across all your lists and company overview</p>
+      </div>
+      <button class="modal-close" onclick="closeSignalsModal()">
+        <svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-sidebar">
+        <div class="modal-tab active" data-tab="intent" onclick="switchModalTab(this)">
+          <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+          Intent
+          <span class="modal-tab-count">(3)</span>
+        </div>
+        <div class="modal-tab" data-tab="news" onclick="switchModalTab(this)">
+          <svg viewBox="0 0 24 24"><path d="M22 3l-1.67 1.67L18.67 3 17 4.67 15.33 3l-1.66 1.67L12 3l-1.67 1.67L8.67 3 7 4.67 5.33 3 3.67 4.67 2 3v16c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V3zM11 19H4v-2h7v2zm0-4H4v-2h7v2zm0-4H4V9h7v2zm9 8h-7V9h7v10z"/></svg>
+          News
+          <span class="modal-tab-count">(3)</span>
+        </div>
+        <div class="modal-tab" data-tab="traffic" onclick="switchModalTab(this)">
+          <svg viewBox="0 0 24 24"><path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z"/></svg>
+          Traffic
+          <span class="modal-tab-count">(34)</span>
+        </div>
+        <div class="modal-tab" data-tab="technology" onclick="switchModalTab(this)">
+          <svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 00.12-.61l-1.92-3.32a.49.49 0 00-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.48.48 0 00-.48-.41h-3.84a.48.48 0 00-.48.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.49.49 0 00-.59.22L2.74 8.87a.48.48 0 00.12.61l2.03 1.58c-.05.3-.07.62-.07.94s.02.64.07.94l-2.03 1.58a.49.49 0 00-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.26.41.48.41h3.84c.24 0 .44-.17.48-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
+          Technology
+          <span class="modal-tab-count">(12)</span>
+        </div>
+        <div class="modal-tab" data-tab="adnetworks" onclick="switchModalTab(this)">
+          <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+          Ad networks
+          <span class="modal-tab-count">(1)</span>
+        </div>
+        <div class="modal-tab" data-tab="ecommerce" onclick="switchModalTab(this)">
+          <svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49A1.003 1.003 0 0020.25 4H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>
+          Ecommerce
+          <span class="badge-new-green" style="font-size:8px;padding:1px 5px;margin-left:auto;">NEW</span>
+        </div>
+      </div>
+      <div class="modal-content" id="modal-content">
+        <!-- Content populated by JS -->
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const companies = [
+  {
+    name: 'eBay Inc.',
+    initials: 'eB',
+    color: '#e53935',
+    flags: ['🇫🇷','🇬🇧','🇪🇸','🇩🇪','🇮🇹','🇧🇷'],
+    moreFlags: 24,
+    dataFrom: 'Worldwide',
+    revenue: '1B+',
+    transactions: '100K+',
+    revenueSignal: { from: '$500M - $1B', to: '$1B+', dir: 'up' },
+    transactionSignal: { from: '10K - 100K', to: '100K+', dir: 'up' },
+    totalAdSpend: '1M+',
+    totalSpendMom: { value: '20%', dir: 'up' },
+    searchAdSpend: '1M+',
+    searchSpendMom: { value: '20%', dir: 'up' },
+    displayAdSpend: '1M+',
+    displayMom: { value: '30%', dir: 'up' },
+    isNew: false
+  },
+  {
+    name: 'Samsung Electronics C...',
+    initials: 'SE',
+    color: '#1428a0',
+    flags: ['🇫🇷','🇪🇸','🇰🇷','🇩🇪'],
+    moreFlags: 11,
+    dataFrom: 'Worldwide',
+    revenue: '1B+',
+    transactions: '100K+',
+    revenueSignal: { from: '$250M - $500M', to: '$500M - $1B', dir: 'up' },
+    transactionSignal: { from: '5K - 10K', to: '10K - 100K', dir: 'up' },
+    totalAdSpend: '1M+',
+    totalSpendMom: { value: '20%', dir: 'up' },
+    searchAdSpend: '1M+',
+    searchSpendMom: { value: '30%', dir: 'up' },
+    displayAdSpend: '1M+',
+    displayMom: { value: '10%', dir: 'up' },
+    isNew: false
+  },
+  {
+    name: 'Rakuten Group, Inc.',
+    initials: 'R',
+    color: '#bf0000',
+    flags: ['🇫🇷','🇯🇵','🇪🇸','🇩🇪'],
+    moreFlags: 6,
+    dataFrom: 'Worldwide',
+    revenue: '1B+',
+    transactions: '100K+',
+    revenueSignal: { from: '$1B+', to: '$500M - $1B', dir: 'down' },
+    transactionSignal: { from: '100K+', to: '100K+', dir: 'none' },
+    totalAdSpend: '1M+',
+    totalSpendMom: { value: '80%', dir: 'down' },
+    searchAdSpend: '1M+',
+    searchSpendMom: { value: '90%', dir: 'up' },
+    displayAdSpend: '1M+',
+    displayMom: null,
+    isNew: false
+  },
+  {
+    name: 'Walmart Inc.',
+    initials: 'W',
+    color: '#0071dc',
+    flags: ['🇫🇷','🇬🇧','🇩🇪','🇮🇹','🇨🇦','🇲🇽'],
+    moreFlags: 9,
+    dataFrom: 'Worldwide',
+    revenue: '1B+',
+    transactions: '100K+',
+    revenueSignal: { from: '$500M - $1B', to: '$1B+', dir: 'up' },
+    transactionSignal: { from: '10K - 100K', to: '10K - 100K', dir: 'none' },
+    totalAdSpend: '1M+',
+    totalSpendMom: { value: '50%', dir: 'down' },
+    searchAdSpend: '1M+',
+    searchSpendMom: { value: '50%', dir: 'down' },
+    displayAdSpend: '1M+',
+    displayMom: null,
+    isNew: false
+  },
+  {
+    name: 'Ozon Holdings PLC',
+    initials: 'O',
+    color: '#005bff',
+    flags: ['🇷🇺','🇩🇪'],
+    moreFlags: 0,
+    dataFrom: 'Worldwide',
+    revenue: '1B+',
+    transactions: '100K+',
+    revenueSignal: { from: '$100M - $250M', to: '$250M - $500M', dir: 'up' },
+    transactionSignal: { from: '2K - 5K', to: '5K - 10K', dir: 'up' },
+    totalAdSpend: '500K - 1M',
+    totalSpendMom: { value: '10%', dir: 'down' },
+    searchAdSpend: '100K - 250K',
+    searchSpendMom: { value: '5%', dir: 'down' },
+    displayAdSpend: '250K - 500K',
+    displayMom: { value: '20%', dir: 'down' },
+    isNew: false
+  },
+  {
+    name: 'Wildberries',
+    initials: 'W',
+    color: '#a020f0',
+    flags: ['🇫🇷','🇷🇺','🇩🇪','🇰🇿'],
+    moreFlags: 4,
+    dataFrom: 'Worldwide',
+    revenue: '100M - 2...',
+    transactions: '100K+',
+    revenueSignal: { from: '$100M - $250M', to: '$50M - $100M', dir: 'down' },
+    transactionSignal: { from: '5K - 10K', to: '2K - 5K', dir: 'down' },
+    totalAdSpend: '250K - 500K',
+    totalSpendMom: { value: '5%', dir: 'down' },
+    searchAdSpend: '9K - 25K',
+    searchSpendMom: { value: '20%', dir: 'up' },
+    displayAdSpend: '250K - 500K',
+    displayMom: { value: '5%', dir: 'down' },
+    isNew: false
+  },
+  {
+    name: 'Coupang Inc.',
+    initials: 'C',
+    color: '#e4002b',
+    flags: ['🇫🇷','🇰🇷','🇯🇵'],
+    moreFlags: 0,
+    dataFrom: 'Worldwide',
+    revenue: '0 - 25K',
+    transactions: '100K+',
+    revenueSignal: { from: '$0 - $25K', to: '$25K - $100K', dir: 'up' },
+    transactionSignal: { from: '10K - 100K', to: '100K+', dir: 'up' },
+    totalAdSpend: '-',
+    totalSpendMom: { value: '20%', dir: 'up' },
+    searchAdSpend: '-',
+    searchSpendMom: { value: '30%', dir: 'up' },
+    displayAdSpend: '-',
+    displayMom: { value: '20%', dir: 'up' },
+    isNew: true
+  },
+  {
+    name: 'Inter IKEA Systems B.V.',
+    initials: 'IK',
+    color: '#0058a3',
+    flags: ['🇫🇷','🇬🇧','🇩🇪','🇮🇹','🇨🇦'],
+    moreFlags: 45,
+    dataFrom: 'Worldwide',
+    revenue: '1B+',
+    transactions: '100K+',
+    revenueSignal: { from: '$250M - $500M', to: '$500M - $1B', dir: 'up' },
+    transactionSignal: { from: '5K - 10K', to: '10K - 100K', dir: 'up' },
+    totalAdSpend: '1M+',
+    totalSpendMom: { value: '30%', dir: 'down' },
+    searchAdSpend: '1M+',
+    searchSpendMom: { value: '30%', dir: 'down' },
+    displayAdSpend: '500K - 1M',
+    displayMom: { value: '20%', dir: 'up' },
+    isNew: false
+  },
+  {
+    name: 'Target Corporation',
+    initials: 'T',
+    color: '#cc0000',
+    flags: ['🇫🇷','🇬🇧','🇮🇳'],
+    moreFlags: 0,
+    dataFrom: 'Worldwide',
+    revenue: '1B+',
+    transactions: '100K+',
+    revenueSignal: { from: '$500M - $1B', to: '$250M - $500M', dir: 'down' },
+    transactionSignal: { from: '100K+', to: '10K - 100K', dir: 'down' },
+    totalAdSpend: '1M+',
+    totalSpendMom: { value: '30%', dir: 'down' },
+    searchAdSpend: '1M+',
+    searchSpendMom: { value: '30%', dir: 'down' },
+    displayAdSpend: '1M+',
+    displayMom: null,
+    isNew: false
+  },
+  {
+    name: 'The Home Depot, Inc.',
+    initials: 'HD',
+    color: '#f96302',
+    flags: ['🇫🇷','🇬🇧','🇮🇹','🇲🇽'],
+    moreFlags: 0,
+    dataFrom: 'Worldwide',
+    revenue: '1B+',
+    transactions: '100K+',
+    revenueSignal: { from: '$250M - $500M', to: '$500M - $1B', dir: 'up' },
+    transactionSignal: { from: '5K - 10K', to: '10K - 100K', dir: 'up' },
+    totalAdSpend: '1M+',
+    totalSpendMom: { value: '30%', dir: 'down' },
+    searchAdSpend: '1M+',
+    searchSpendMom: { value: '40%', dir: 'down' },
+    displayAdSpend: '1M+',
+    displayMom: { value: '30%', dir: 'down' },
+    isNew: false
+  },
+  {
+    name: 'Flipkart',
+    initials: 'F',
+    color: '#2874f0',
+    flags: ['🇫🇷','🇮🇳'],
+    moreFlags: 0,
+    dataFrom: 'Worldwide',
+    revenue: '1B+',
+    transactions: '100K+',
+    revenueSignal: { from: '$100M - $250M', to: '$250M - $500M', dir: 'up' },
+    transactionSignal: { from: '10K - 100K', to: '10K - 100K', dir: 'none' },
+    totalAdSpend: '1M+',
+    totalSpendMom: { value: '30%', dir: 'down' },
+    searchAdSpend: '1M+',
+    searchSpendMom: { value: '30%', dir: 'down' },
+    displayAdSpend: '250K - 500K',
+    displayMom: { value: '30%', dir: 'down' },
+    isNew: false
+  },
+  {
+    name: 'Taobao',
+    initials: 'T',
+    color: '#ff5000',
+    flags: ['🇨🇳','🇫🇷'],
+    moreFlags: 0,
+    dataFrom: 'Worldwide',
+    revenue: '500M - 1B',
+    transactions: '100K+',
+    revenueSignal: { from: '$500M - $1B', to: '$250M - $500M', dir: 'down' },
+    transactionSignal: { from: '5K - 10K', to: '2K - 5K', dir: 'down' },
+    totalAdSpend: '250K - 500K',
+    totalSpendMom: { value: '50%', dir: 'down' },
+    searchAdSpend: '100K - 250K',
+    searchSpendMom: { value: '60%', dir: 'down' },
+    displayAdSpend: '100K - 250K',
+    displayMom: { value: '40%', dir: 'down' },
+    isNew: false
+  },
+  {
+    name: 'Costco Wholesale Corp...',
+    initials: 'CW',
+    color: '#e31837',
+    flags: ['🇫🇷','🇬🇧','🇩🇪','🇪🇸','🇮🇹'],
+    moreFlags: 12,
+    dataFrom: 'Worldwide',
+    revenue: '1B+',
+    transactions: '100K+',
+    revenueSignal: { from: '$25M - $50M', to: '$50M - $100M', dir: 'up' },
+    transactionSignal: { from: '1K - 2K', to: '2K - 5K', dir: 'up' },
+    totalAdSpend: '500K - 1M',
+    totalSpendMom: { value: '+5%', dir: 'up' },
+    searchAdSpend: '250K - 500K',
+    searchSpendMom: { value: '30%', dir: 'up' },
+    displayAdSpend: '100K - 250K',
+    displayMom: { value: '30%', dir: 'down' },
+    isNew: false
+  },
+  {
+    name: 'Alibaba.com',
+    initials: 'A',
+    color: '#ff6a00',
+    flags: [],
+    domainText: 'alibaba.com',
+    moreFlags: 0,
+    dataFrom: 'Worldwide',
+    revenue: '1B+',
+    transactions: '100K+',
+    revenueSignal: { from: '$500M - $1B', to: '$1B+', dir: 'up' },
+    transactionSignal: { from: '100K+', to: '100K+', dir: 'none' },
+    totalAdSpend: '1M+',
+    totalSpendMom: { value: '40%', dir: 'down' },
+    searchAdSpend: '1M+',
+    searchSpendMom: { value: '40%', dir: 'down' },
+    displayAdSpend: '100K - 250K',
+    displayMom: { value: '40%', dir: 'down' },
+    isNew: false
+  }
+];
+
+function renderMom(mom) {
+  if (!mom) return '';
+  const cls = mom.dir === 'up' ? 'change-positive' : 'change-negative';
+  const arrow = mom.dir === 'up' ? '↑' : '↓';
+  return `<span class="${cls}">${arrow} ${mom.value}</span>`;
+}
+
+function renderSignalChange(sig) {
+  if (!sig || sig.dir === 'none') {
+    return '<span class="signal-change-cell none">—</span>';
+  }
+  const cls = sig.dir === 'up' ? 'up' : 'down';
+  return `<span class="signal-change-cell ${cls}">
+    <span class="signal-change-transition">${sig.from}<span class="sep">→</span>${sig.to}</span>
+  </span>`;
+}
+
+function renderRow(c) {
+  let domainsHtml = '';
+  if (c.domainText) {
+    domainsHtml = `<span class="domain-text">${c.domainText}</span>`;
+  } else {
+    domainsHtml = c.flags.map(f => `<span class="flag-icon">${f}</span>`).join('');
+    if (c.moreFlags > 0) {
+      domainsHtml += `<span class="domains-more">+${c.moreFlags}</span>`;
+    }
+  }
+
+  const newBadge = c.isNew ? '<span class="badge-new">NEW</span>' : '';
+
+  return `<tr>
+    <td class="col-checkbox"><input type="checkbox"></td>
+    <td class="col-company">
+      <div class="company-cell">
+        <div class="company-icon" style="background:${c.color};color:#fff;font-size:${c.initials.length > 1 ? '8' : '11'}px">${c.initials}</div>
+        <span class="company-name">${c.name}${newBadge}</span>
+      </div>
+    </td>
+    <td class="col-domains"><div class="domains-cell">${domainsHtml}</div></td>
+    <td>${c.dataFrom}</td>
+    <td>${renderSignalChange(c.revenueSignal)}</td>
+    <td>${renderSignalChange(c.transactionSignal)}</td>
+    <td>${c.revenue}</td>
+    <td>${c.transactions}</td>
+    <td>${c.totalAdSpend}</td>
+    <td>${renderMom(c.totalSpendMom)}</td>
+    <td>${c.searchAdSpend}</td>
+    <td>${renderMom(c.searchSpendMom)}</td>
+    <td>${c.displayAdSpend}</td>
+    <td>${renderMom(c.displayMom)}</td>
+  </tr>`;
+}
+
+document.getElementById('table-body').innerHTML = companies.map(renderRow).join('');
+
+function toggleSignalExpand(checkbox) {
+  const item = checkbox.closest('.signal-item');
+  const expanded = item.querySelector('.signal-expanded');
+  if (checkbox.checked) {
+    expanded.classList.add('visible');
+    if (!expanded.innerHTML.trim()) {
+      const label = item.querySelector('.signal-row-label').textContent.trim();
+      expanded.innerHTML = `
+        <select class="signal-select">
+          <option>Select signal</option>
+        </select>`;
+    }
+  } else {
+    expanded.classList.remove('visible');
+  }
+}
+
+function toggleBottomSection(header) {
+  const chevron = header.querySelector('.filter-bottom-chevron');
+  const body = header.nextElementSibling;
+  chevron.classList.toggle('open');
+  body.classList.toggle('visible');
+}
+
+const modalData = {
+  intent: {
+    signals: [
+      'Company has intent on: SEMrush +97 from Any country',
+      'Company has intent on: Bed & Bath from Any country',
+      'Company has intent on: Any of my topics from Any country'
+    ],
+    addLabel: '+ Add an intent signal'
+  },
+  news: {
+    signals: [
+      'Company has news: Leadership change from Any country',
+      'Company has news: Growth event from Any country',
+      'Company has news: New investment from Any country'
+    ],
+    addLabel: '+ Add a news signal'
+  },
+  traffic: {
+    signals: Array.from({length: 5}, (_, i) => [
+      'Overall traffic increased by 20%+ MoM',
+      'Traffic from Search increased by 30%+ MoM',
+      'New market entry detected in Any country',
+      'Bounce rate decreased by 10%+ MoM',
+      'Unique visitors increased by 25%+ MoM'
+    ][i]).concat(Array.from({length: 29}, (_, i) => `Traffic signal rule #${i + 6}`)),
+    addLabel: '+ Add a traffic signal'
+  },
+  technology: {
+    signals: Array.from({length: 12}, (_, i) => [
+      'Competitor technology installed: Shopify',
+      'Competitor technology installed: Salesforce',
+      'Integration installed: Google Analytics 4',
+      'Integration installed: Stripe',
+      'Renewal coming up: Adobe Commerce',
+      'Technology removed: Magento',
+      'Integration installed: HubSpot',
+      'Competitor technology installed: BigCommerce',
+      'Integration installed: Segment',
+      'Renewal coming up: Shopify Plus',
+      'Technology removed: WooCommerce',
+      'Integration installed: Zendesk'
+    ][i]),
+    addLabel: '+ Add a technology signal'
+  },
+  adnetworks: {
+    signals: [
+      'Started working with Any ad network in the last month'
+    ],
+    addLabel: '+ Add an ad networks signal'
+  },
+  ecommerce: {
+    signals: [],
+    addLabel: '+ Add an ecommerce signal'
+  }
+};
+
+function openSignalsModal() {
+  document.getElementById('signals-modal').classList.add('visible');
+  const firstTab = document.querySelector('.modal-tab[data-tab="intent"]');
+  switchModalTab(firstTab);
+}
+
+function closeSignalsModal() {
+  document.getElementById('signals-modal').classList.remove('visible');
+}
+
+document.getElementById('signals-modal').addEventListener('click', function(e) {
+  if (e.target === this) closeSignalsModal();
+});
+
+function renderSignalList(key) {
+  const data = modalData[key];
+  const content = document.getElementById('modal-content');
+
+  if (data.signals.length === 0) {
+    content.innerHTML = `
+      <div class="modal-empty">No ${key} signals configured yet.
+        <div class="modal-empty-hint">Add your first signal to start tracking ${key} activity.</div>
+      </div>
+      <div class="modal-add-signal" onclick="showAddSignalForm('${key}')">${data.addLabel}</div>`;
+  } else {
+    const items = data.signals.map(s => `<div class="modal-signal-item">${s}</div>`).join('');
+    content.innerHTML = items + `<div class="modal-add-signal" onclick="showAddSignalForm('${key}')">${data.addLabel}</div>`;
+  }
+}
+
+function switchModalTab(tab) {
+  document.querySelectorAll('.modal-tab').forEach(t => t.classList.remove('active'));
+  tab.classList.add('active');
+  renderSignalList(tab.dataset.tab);
+}
+
+function showAddSignalForm(signalType) {
+  const content = document.getElementById('modal-content');
+  const isEcommerce = signalType === 'ecommerce';
+  const labels = {
+    intent: 'intent', news: 'news', traffic: 'traffic',
+    technology: 'technology', adnetworks: 'ad networks', ecommerce: 'ecommerce'
+  };
+
+  if (!isEcommerce) {
+    content.innerHTML = `
+      <div class="signal-form">
+        <div class="signal-form-header">
+          <button class="signal-form-back" onclick="renderSignalList('${signalType}')">
+            <svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+          </button>
+          <span class="signal-form-title">Add a ${labels[signalType]} signal</span>
+        </div>
+        <div class="signal-form-subtitle">This signal type is not yet available in this prototype.</div>
+      </div>`;
+    return;
+  }
+
+  content.innerHTML = `
+    <div class="signal-form">
+      <div class="signal-form-header">
+        <button class="signal-form-back" onclick="renderSignalList('ecommerce')">
+          <svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+        </button>
+        <span class="signal-form-title">Add an ecommerce signal</span>
+      </div>
+      <div class="signal-form-subtitle">Quickly set your signal by selecting from the options below</div>
+
+      <div class="signal-form-type-row">
+        <span class="signal-form-type-label">Ecommerce signal type:</span>
+        <select class="form-dropdown" id="ecom-signal-type" onchange="updateEcomMetric()">
+          <option value="revenue">Online revenue change</option>
+          <option value="transactions">Transaction volume change</option>
+        </select>
+      </div>
+
+      <div class="signal-form-card">
+        <div class="signal-form-row">
+          Website's
+          <select class="form-dropdown-sm" id="ecom-metric">
+            <option>Online revenue</option>
+          </select>
+          from
+          <svg class="form-geo-icon" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z" fill="#5c6577"/></svg>
+          <select class="form-dropdown-sm" id="ecom-geo">
+            <option>Worldwide</option>
+          </select>
+        </div>
+        <div class="signal-form-row">
+          <select class="form-dropdown-sm" id="ecom-direction">
+            <option value="Grew">Grew</option>
+            <option value="Declined">Declined</option>
+          </select>
+          over the last
+          <select class="form-dropdown-sm" id="ecom-period">
+            <option value="Month">Month</option>
+            <option value="Quarter">Quarter</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="signal-form-footer">
+        <button class="btn-add-signal" onclick="addEcommerceSignal()">Add signal</button>
+      </div>
+    </div>`;
+}
+
+function updateEcomMetric() {
+  const type = document.getElementById('ecom-signal-type').value;
+  const metric = document.getElementById('ecom-metric');
+  metric.innerHTML = type === 'revenue'
+    ? '<option>Online revenue</option>'
+    : '<option>Ecommerce transactions</option>';
+}
+
+function addEcommerceSignal() {
+  const type = document.getElementById('ecom-signal-type').value;
+  const metric = type === 'revenue' ? 'Online revenue' : 'Ecommerce transactions';
+  const direction = document.getElementById('ecom-direction').value;
+  const period = document.getElementById('ecom-period').value;
+  const geo = 'Worldwide';
+
+  const signalText = `${metric} ${direction} over the last ${period} from ${geo}`;
+  modalData.ecommerce.signals.push(signalText);
+
+  const tab = document.querySelector('.modal-tab[data-tab="ecommerce"]');
+  const badge = tab.querySelector('.badge-new-green');
+  if (badge) {
+    const count = document.createElement('span');
+    count.className = 'modal-tab-count';
+    count.textContent = `(${modalData.ecommerce.signals.length})`;
+    badge.replaceWith(count);
+  } else {
+    const countEl = tab.querySelector('.modal-tab-count');
+    if (countEl) countEl.textContent = `(${modalData.ecommerce.signals.length})`;
+  }
+
+  updateFilterPanelEcommerce();
+  renderSignalList('ecommerce');
+}
+
+function updateFilterPanelEcommerce() {
+  const ecomItem = document.querySelectorAll('.signal-item')[5];
+  if (!ecomItem) return;
+  const expanded = ecomItem.querySelector('.signal-expanded');
+  const checkbox = ecomItem.querySelector('input[type="checkbox"]');
+
+  if (modalData.ecommerce.signals.length > 0) {
+    checkbox.checked = true;
+    const last = modalData.ecommerce.signals[modalData.ecommerce.signals.length - 1];
+    const parts = last.split(' over the last ');
+    const metricDir = parts[0];
+    const rest = parts[1] || '';
+
+    expanded.innerHTML = `
+      <select class="signal-select">
+        ${modalData.ecommerce.signals.map((s, i) =>
+          `<option${i === modalData.ecommerce.signals.length - 1 ? ' selected' : ''}>${s}</option>`
+        ).join('')}
+      </select>
+      <div class="signal-description">
+        <div class="signal-desc-title">${metricDir}</div>
+        <div class="signal-desc-sub">over the last ${rest}</div>
+      </div>`;
+    expanded.classList.add('visible');
+  }
+}
+</script>
+</body>
+</html>
